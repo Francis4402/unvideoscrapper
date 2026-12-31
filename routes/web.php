@@ -1,0 +1,32 @@
+<?php
+
+use App\Http\Controllers\ImageProxyController;
+use App\Http\Controllers\StreamProxyController;
+use App\Http\Controllers\VideoController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [VideoController::class, 'index'])->name('home');
+Route::get('/category/{slug}', [VideoController::class, 'category'])->name('videos.category');
+Route::get('/random', [VideoController::class, 'random'])->name('videos.random');
+
+// Canonical sitemap plus the legacy /sitmap.xml spelling that is already indexed.
+Route::get('/sitemap.xml', [VideoController::class, 'sitemap'])->name('sitemap');
+Route::get('/sitmap.xml', [VideoController::class, 'sitemap'])->name('sitemap.legacy');
+
+Route::get('/feed.xml', [VideoController::class, 'feed'])->name('feed');
+Route::get('/uncensoredhentaihd-indexnow.txt', fn() => response("uncensoredhentaihd-indexnow\nhttps://uncensoredhentaihd.com/uncensoredhentaihd-indexnow.txt", 200, ['Content-Type' => 'text/plain']));
+
+// Maintenance endpoints: destructive, so they require the ADMIN_TOKEN secret.
+Route::middleware('admin.token')->group(function () {
+    Route::post('/scrape', [VideoController::class, 'scrape'])->name('videos.scrape');
+    Route::post('/scrape-configured', [VideoController::class, 'scrapeConfigured'])->name('videos.scrapeConfigured');
+    Route::delete('/video/{id}', [VideoController::class, 'destroy'])->name('videos.destroy');
+    Route::post('/clear-all', [VideoController::class, 'clearAll'])->name('videos.clearAll');
+});
+
+Route::get('/watch/{slug}', [VideoController::class, 'watch'])->name('videos.watch');
+Route::get('/embed/{slug}', [VideoController::class, 'embed'])->name('videos.embed');
+Route::get('/hentai/{slug}', fn($slug) => redirect()->route('videos.watch', $slug, 301));
+
+Route::get('/stream-proxy/{id}', [StreamProxyController::class, 'proxy'])->name('stream.proxy');
+Route::get('/image-proxy', [ImageProxyController::class, 'proxy'])->name('image.proxy');

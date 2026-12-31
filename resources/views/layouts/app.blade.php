@@ -203,7 +203,7 @@
     @stack('styles')
 
     <!-- JuicyAds Site Verification -->
-    <meta name="juicyads-site-verification" content="bc5f291870b250b23687f74c0d147fcb">
+    <meta name="juicyads-site-verification" content="355b2789abaa22373eed139fdd811bd0">
 
     <!-- Responsive Ad Banner System (hdhentaizone-style) -->
     <style>

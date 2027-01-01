@@ -485,7 +485,7 @@
     const instreamConfig = {
         enabled: {{ (config('ads.enabled', true) && config('ads.instream.enabled', true)) ? 'true' : 'false' }},
         vastUrl: @json(config('ads.instream.vast_url', '')),
-        fallbackVideoUrl: @json(config('ads.instream.fallback_video_url', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4')),
+        fallbackVideoUrl: @json(config('ads.instream.fallback_video_url', 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4')),
         fallbackSponsorUrl: @json(config('ads.instream.fallback_sponsor_url', config('ads.slots.watch_sidebar.url') ?: config('ads.onclick.url', ''))),
         duration: {{ (int) config('ads.instream.duration', 10) }},
         skipOffset: {{ (int) config('ads.instream.skip_offset', 5) }}
@@ -591,10 +591,12 @@
         if (embedIframe && embedIframe.src) {
             try {
                 const u = new URL(embedIframe.src);
-                if (!u.searchParams.has('autoplay')) {
-                    u.searchParams.set('autoplay', '1');
-                    embedIframe.src = u.toString();
+                u.searchParams.set('autoplay', '1');
+                u.searchParams.set('autostart', '1');
+                if (!userInteractedSound) {
+                    u.searchParams.set('mute', '1');
                 }
+                embedIframe.src = u.toString();
             } catch (e) {}
         }
 

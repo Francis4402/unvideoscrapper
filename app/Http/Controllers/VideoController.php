@@ -407,7 +407,52 @@ class VideoController extends Controller
             }
         }
 
+        // Unwrap nhplayer.com/v/... click-to-play wrapper directly to /player.php?vid=...
+        if (!empty($video->embed_url) && str_contains(strtolower($video->embed_url), 'nhplayer.com/v/')) {
+            $unwrapped = $this->unwrapNhPlayerUrl($video->embed_url);
+            if ($unwrapped) {
+                $video->embed_url = $unwrapped;
+                $video->video_type = 'embed';
+                $video->save();
+                $videoType = 'embed';
+            }
+        }
+
         return [$resolvedStreamUrl, $videoType];
+    }
+
+    /**
+     * Unwrap nhplayer.com/v/... click-to-play wrapper into its direct /player.php iframe URL.
+     */
+    protected function unwrapNhPlayerUrl(string $nhUrl): ?string
+    {
+        try {
+            $cacheKey = 'nhplayer_unwrap_' . md5($nhUrl);
+            $cached = Cache::get($cacheKey);
+            if ($cached) {
+                return $cached;
+            }
+
+            $res = Http::withHeaders([
+                'User-Agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+                'Referer' => 'https://uncensoredhentai.xxx/',
+            ])->timeout(8)->get($nhUrl);
+
+            if (!$res->successful()) {
+                return null;
+            }
+
+            if (preg_match('/data-id=["\'](\/player\.php\?[^"\']+)["\']/i', $res->body(), $m)) {
+                $playerUrl = 'https://nhplayer.com' . html_entity_decode($m[1]);
+                Cache::put($cacheKey, $playerUrl, 7200);
+                return $playerUrl;
+            }
+
+            return null;
+        } catch (\Throwable $e) {
+            Log::warning("nhplayer unwrap failed: " . $e->getMessage());
+            return null;
+        }
     }
 
     /**
@@ -605,6 +650,9 @@ class VideoController extends Controller
                         }
                     }
                     if (!$isAd && str_starts_with($src, 'http') && $src !== $video->embed_url) {
+                        if (str_contains(strtolower($src), 'nhplayer.com/v/')) {
+                            $src = $this->unwrapNhPlayerUrl($src) ?: $src;
+                        }
                         $video->embed_url = $src;
                         $video->video_type = 'embed';
                         $video->save();

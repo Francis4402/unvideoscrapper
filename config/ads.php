@@ -32,7 +32,7 @@ return [
     'instream' => [
         'enabled'              => env('ADS_INSTREAM_ENABLED', true),
         'vast_url'             => env('ADS_INSTREAM_VAST_URL', ''),
-        'fallback_video_url'   => env('ADS_INSTREAM_FALLBACK_VIDEO_URL', 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'),
+        'fallback_video_url'   => env('ADS_INSTREAM_FALLBACK_VIDEO_URL', 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4'),
         'fallback_sponsor_url' => env('ADS_INSTREAM_FALLBACK_SPONSOR_URL', env('ADS_ONCLICK_URL', '')),
         'duration'             => (int) env('ADS_INSTREAM_DURATION', 5),
         'skip_offset'          => (int) env('ADS_INSTREAM_SKIP_OFFSET', 5),

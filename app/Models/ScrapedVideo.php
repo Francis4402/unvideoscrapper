@@ -487,6 +487,10 @@ class ScrapedVideo extends Model implements Sitemapable
             "{$primaryCategory} hentai",
 
             // New trending high-volume Google search queries
+            'watch uncensored hentai',
+            'free uncensored hentai',
+            'uncensored hentai online',
+            '1080p uncensored hentai',
             'hanime tv',
             'hentai haven',
             'rule34 video',
@@ -495,6 +499,12 @@ class ScrapedVideo extends Model implements Sitemapable
             '1080p hentai tube',
             'uncensored anime stream',
             'no buffering hentai',
+            'isekai hentai',
+            'time stop hentai',
+            'hypnosis hentai',
+            'pov hentai',
+            'webtoon hentai',
+            'ecchi uncensored',
             'anime porn streaming',
         ]);
 
@@ -551,7 +561,8 @@ class ScrapedVideo extends Model implements Sitemapable
                 'hentai streaming', 'best hentai sites', 'hentai video', 'hentai videos', 'hd hentai',
                 'gangbang hentai', 'cartoon hentai', '3d hentai', 'uncensored hentai', 'full hentai episodes',
                 'english sub hentai', 'english dub hentai', 'hentai tube', 'milf hentai', 'tentacle hentai',
-                'harem anime', 'anime', 'hd anime', 'rule34 video', 'hanime', 'uncensoredhentaihd'
+                'harem anime', 'anime', 'hd anime', 'rule34 video', 'hanime', 'uncensoredhentaihd',
+                'watch uncensored hentai', 'free uncensored hentai', 'isekai hentai', 'pov hentai'
             ];
 
             // Google Video SEO: Use dedicated embed player URL for player_loc.

@@ -13,7 +13,7 @@
 
     <title>@yield('title', 'UncensoredHentaiHD — Free HD Anime & Hentai Streaming Hub')</title>
     <meta name="description" content="@yield('meta_description', 'Discover UncensoredHentaiHD: stream uncensored 1080p HD hentai, gangbang, cartoon parodies, and 3D SFM animations with instant playback and zero buffering.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'uncensoredhentaihd, watch hentai, free hentai, hentai online, hentai streaming, best hentai sites, watch hentai online free, uncensored hentai, 3d hentai, gangbang hentai, cartoon hentai, full hentai episodes, english sub hentai, hanime tv, hentai haven, rule34 video, 1080p hentai, sfm hentai, milf hentai, hentai tube, hd anime, hentai videos')">
+    <meta name="keywords" content="@yield('meta_keywords', 'uncensoredhentaihd, uncensored hentai, watch uncensored hentai, free uncensored hentai, uncensored hentai online, 1080p uncensored hentai, watch hentai, free hentai, hentai online, hentai streaming, best hentai sites, watch hentai online free, 3d hentai, gangbang hentai, cartoon hentai, full hentai episodes, english sub hentai, hanime tv, hentai haven, rule34 video, 1080p hentai, 4k hentai, sfm hentai, milf hentai, isekai hentai, harem hentai, time stop hentai, hypnosis hentai, pov hentai, ecchi uncensored, hentai tube, hd anime, hentai videos')">
     <link rel="canonical" href="@yield('canonical_url', url()->current())">
     <link rel="alternate" type="application/rss+xml" title="UncensoredHentaiHD Video Feed" href="{{ route('feed') }}">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
@@ -45,7 +45,7 @@
         "@@context": "https://schema.org",
         "@type": "WebSite",
         "name": "UncensoredHentaiHD",
-        "alternateName": ["Yoru Stream", "UncensoredHentaiHD HD", "UncensoredHentaiHD Anime & Hentai"],
+        "alternateName": ["Uncensored Hentai HD", "UncensoredHentaiHD", "Watch Uncensored Hentai Online", "UncensoredHentaiHD Streaming"],
         "url": "{{ url('/') }}",
         "sameAs": [
             "https://www.trustpilot.com/review/uncensoredhentaihd.com"

@@ -83,6 +83,10 @@
                     <a href="{{ route('home', ['q' => 'hentai videos']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-200 hover:text-white hover:bg-rose-950/60 border border-zinc-800 hover:border-rose-500 transition font-medium">hentai videos</a>
                     <a href="{{ route('home', ['q' => 'hd hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-200 hover:text-white hover:bg-rose-950/60 border border-zinc-800 hover:border-rose-500 transition font-medium">hd hentai</a>
                     <a href="{{ route('home', ['q' => 'hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-300 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">hentai</a>
+                    <a href="{{ route('home', ['q' => 'watch uncensored hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-300 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">watch uncensored hentai</a>
+                    <a href="{{ route('home', ['q' => 'free uncensored hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-300 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">free uncensored hentai</a>
+                    <a href="{{ route('home', ['q' => 'uncensored hentai online']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-300 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">uncensored hentai online</a>
+                    <a href="{{ route('home', ['q' => '1080p uncensored hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-300 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">1080p uncensored hentai</a>
                     <a href="{{ route('home') }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-300 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">uncensoredhentaihd</a>
                 </div>
             </div>
@@ -107,6 +111,12 @@
                     <a href="{{ route('home', ['q' => 'monster girl hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">monster girl hentai</a>
                     <a href="{{ route('home', ['q' => 'yuri hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">yuri hentai</a>
                     <a href="{{ route('home', ['q' => 'schoolgirl hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">schoolgirl hentai</a>
+                    <a href="{{ route('home', ['q' => 'isekai hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">isekai hentai</a>
+                    <a href="{{ route('home', ['q' => 'time stop hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">time stop hentai</a>
+                    <a href="{{ route('home', ['q' => 'hypnosis hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">hypnosis hentai</a>
+                    <a href="{{ route('home', ['q' => 'pov hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">pov hentai</a>
+                    <a href="{{ route('home', ['q' => 'webtoon hentai']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">webtoon hentai</a>
+                    <a href="{{ route('home', ['q' => 'ecchi uncensored']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">ecchi uncensored</a>
                 </div>
             </div>
 
@@ -137,7 +147,8 @@
                 <div class="flex flex-wrap gap-2 text-xs">
                     <a href="{{ route('home', ['q' => 'sites like hanime']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">sites like hanime</a>
                     <a href="{{ route('home', ['q' => 'hentai haven alternative']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">hentai haven alternative</a>
-                    <a href="{{ route('home', ['q' => 'best hentai sites 2026']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">best hentai sites 2026</a>
+                    <a href="{{ route('home', ['q' => 'best hentai sites 2027']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">best hentai sites 2027</a>
+                    <a href="{{ route('home', ['q' => 'best uncensored hentai site']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">best uncensored hentai site</a>
                     <a href="{{ route('home', ['q' => 'free hentai no sign up']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">watch hentai without sign up</a>
                     <a href="{{ route('home', ['q' => 'uncensored anime episodes']) }}" class="px-3 py-1.5 rounded-lg bg-zinc-950 text-zinc-400 hover:text-white hover:bg-rose-950/50 border border-zinc-800 hover:border-rose-600/50 transition">uncensored anime episodes</a>
                 </div>

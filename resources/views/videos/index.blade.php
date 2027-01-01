@@ -23,7 +23,7 @@
 
 @section('title', $seoTitle)
 @section('meta_description', $seoDesc)
-@section('meta_keywords', 'uncensoredhentaihd, watch hentai, free hentai, hentai online, hentai streaming, best hentai sites, watch hentai online free, uncensored hentai, gangbang hentai, cartoon hentai, 3d hentai, full hentai episodes, english sub hentai, hentai tube, hd anime, hentai videos, hanime tv, hentai haven, rule34 video, 1080p hentai, sfm hentai, milf hentai')
+@section('meta_keywords', 'uncensoredhentaihd, uncensored hentai, watch uncensored hentai, free uncensored hentai, uncensored hentai online, 1080p uncensored hentai, uncensored hentai streaming, watch hentai, free hentai, hentai online, hentai streaming, best hentai sites, watch hentai online free, gangbang hentai, cartoon hentai, 3d hentai, full hentai episodes, english sub hentai, english dub hentai, hentai tube, hd anime, hentai videos, hanime tv, hentai haven, rule34 video, 1080p hentai, 4k hentai, sfm hentai, milf hentai, isekai hentai, harem hentai, time stop hentai, hypnosis hentai, pov hentai, ecchi uncensored, manhwa hentai, webtoon hentai')
 @section('canonical_url', $seoCanonical)
 
 @push('schema')

@@ -156,7 +156,7 @@
                 </div>
 
                 <!-- Unmute Prompt Badge (if started muted) -->
-                <div id="instream-ad-unmute" class="absolute top-1/2 left-1/2 -tranzinc-x-1/2 -tranzinc-y-1/2 z-30 hidden pointer-events-auto">
+                <div id="instream-ad-unmute" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 hidden pointer-events-auto">
                     <button type="button" onclick="unmuteAd()" class="px-5 py-2.5 rounded-full bg-black/85 hover:bg-black backdrop-blur-md text-white font-bold text-xs flex items-center gap-2 border border-rose-500/50 shadow-2xl transition hover:scale-105 active:scale-95 animate-pulse">
                         <i class="fa-solid fa-volume-high text-rose-400"></i>
                         <span>Tap to Unmute</span>
@@ -538,6 +538,13 @@
     function registerGlobalAudioUnlock() {
         const unlock = function() {
             userInteractedSound = true;
+            const adVideo = document.getElementById('instream-ad-video');
+            const unmuteAdBtn = document.getElementById('instream-ad-unmute');
+            if (adVideo && !adVideo.paused && (adVideo.muted || adVideo.volume === 0)) {
+                adVideo.muted = false;
+                adVideo.volume = 1.0;
+                if (unmuteAdBtn) unmuteAdBtn.classList.add('hidden');
+            }
             const video = document.getElementById('video-player');
             if (video && (video.muted || video.volume === 0)) {
                 video.muted = false;
@@ -607,8 +614,8 @@
                 checkVideoMutedState();
             });
 
-            // Try unmuted autoplay first, fallback to muted autoplay if browser policy requires it
-            video.muted = false;
+            // Start muted if browser has no user gesture yet so autoplay starts immediately
+            video.muted = !userInteractedSound;
             const startAttempt = mainPlyrInstance ? mainPlyrInstance.play() : video.play();
             if (startAttempt && typeof startAttempt.then === 'function') {
                 startAttempt.then(() => {
@@ -861,12 +868,17 @@
                     }
                 }, (totalAdSeconds * 1000) + 500);
 
-                // Play ad video: attempt unmuted, fallback to muted autoplay if browser policy requires it
-                adVideo.muted = false;
+                // Play ad video: start muted if no user gesture yet so browser autoplay never stalls
+                adVideo.playsInline = true;
+                adVideo.muted = !userInteractedSound;
+                adVideo.volume = 1.0;
+                if (adVideo.muted && unmuteBtn) {
+                    unmuteBtn.classList.remove('hidden');
+                }
                 const playPromise = adVideo.play();
                 if (playPromise !== undefined) {
                     playPromise.catch(function(e) {
-                        console.log('Unmuted ad autoplay blocked by browser policy, using muted autoplay.');
+                        console.log('Ad autoplay fallback to muted:', e);
                         adVideo.muted = true;
                         adVideo.play().catch(function(err) {
                             console.warn('Ad playback error:', err);

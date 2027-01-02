@@ -63,7 +63,7 @@
         {
             "@type": "ListItem",
             "position": 2,
-            "name": "{{ addslashes($video->title) }}",
+            "name": "{{ addslashes($video->display_title) }}",
             "item": "{{ route('videos.watch', $video->slug ?: $video->id) }}"
         }
     ]
@@ -97,7 +97,7 @@
                 <iframe
                     id="embed-player"
                     src="{{ $video->embed_url }}"
-                    title="{{ $video->title }}"
+                    title="{{ $video->display_title }}"
                     class="w-full h-full border-0 absolute inset-0 z-10"
                     allow="accelerometer; autoplay *; clipboard-write; encrypted-media *; gyroscope; picture-in-picture; web-share; fullscreen"
                     sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
@@ -190,7 +190,7 @@
                 @if($video->thumbnail_url)
                     <img
                         src="{{ $video->thumbnail_url }}"
-                        alt="{{ $video->title }}"
+                        alt="{{ $video->display_title }}"
                         referrerpolicy="no-referrer"
                         class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover/cover:scale-105 transition-transform duration-700"
                         onerror="if(!this.dataset.proxied){this.dataset.proxied='1'; this.src='{{ route('image.proxy') }}?url=' + encodeURIComponent('{{ $video->thumbnail_url }}');}"
@@ -284,7 +284,7 @@
             </div>
 
             <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-                {{ $video->title }}
+                {{ $video->display_title }}
             </h1>
 
             <!-- High-CTR Streaming & Quality Specs Bar -->
@@ -366,7 +366,7 @@
                                 @if($rel->thumbnail_url)
                                     <img
                                         src="{{ $rel->thumbnail_url }}"
-                                        alt="{{ $rel->title }}"
+                                        alt="{{ $rel->display_title }}"
                                         referrerpolicy="no-referrer"
                                         onerror="if(!this.dataset.proxied){this.dataset.proxied='1'; this.src='{{ route('image.proxy') }}?url=' + encodeURIComponent('{{ $rel->thumbnail_url }}');} else {this.src='https://placehold.co/640x360/1e293b/cbd5e1?text=Video';}"
                                         class="w-full h-full object-cover group-hover:scale-105 transition"
@@ -379,7 +379,7 @@
                             </div>
                             <div class="flex-1 min-w-0">
                                 <h4 class="text-xs font-semibold text-zinc-200 group-hover:text-rose-300 line-clamp-2 transition">
-                                    {{ $rel->title }}
+                                    {{ $rel->display_title }}
                                 </h4>
                                 @if($rel->duration)
                                     <span class="text-[10px] text-zinc-400 mt-1 block">

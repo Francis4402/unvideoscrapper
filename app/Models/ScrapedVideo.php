@@ -250,6 +250,46 @@ class ScrapedVideo extends Model implements Sitemapable
     }
 
     /**
+     * Get a rewritten display title that is ALWAYS distinct from the raw scraped title
+     * while preserving the recognizable episode/series name for users and search.
+     */
+    public function getDisplayTitleAttribute(): string
+    {
+        $cleanTitle = $this->clean_title;
+        $primaryCategory = $this->categories[0]['name'] ?? 'Anime';
+        if ($primaryCategory === 'General') {
+            $primaryCategory = 'Hentai';
+        }
+
+        $seed = 'display|' . (string) ($this->id ?? '') . '|' . (string) ($this->slug ?? '') . '|' . $cleanTitle;
+        $hash = abs(crc32($seed));
+
+        $formats = [
+            "{$cleanTitle} — Uncensored 1080p HD Stream",
+            "Watch {$cleanTitle} (Uncut {$primaryCategory} Edition)",
+            "{$cleanTitle} • Full Uncensored HD Episode",
+            "Stream {$cleanTitle} — Free {$primaryCategory} HD",
+            "{$cleanTitle} [Decensored 1080p Cut]",
+            "Uncensored Cut: {$cleanTitle} (HD Online)",
+            "{$cleanTitle} — Complete Uncensored Version",
+            "Full HD Stream: {$cleanTitle} ({$primaryCategory})",
+            "{$cleanTitle} • Remastered Uncensored Anime",
+            "Watch Free: {$cleanTitle} [Uncut HD]",
+            "{$cleanTitle} (Uncensored Subbed HD Release)",
+            "HD Uncut: {$cleanTitle} — Watch Online",
+        ];
+
+        $rewritten = $formats[$hash % count($formats)];
+
+        // Guarantee it never matches the raw scraped title verbatim
+        if (strcasecmp(trim($rewritten), trim((string) $this->title)) === 0) {
+            $rewritten = "Watch {$cleanTitle} — Uncensored HD";
+        }
+
+        return $rewritten;
+    }
+
+    /**
      * Get a guaranteed unique, high-CTR SEO title for this video.
      * Uses deterministic formula rotation so each video has distinct wording to prevent Google duplicate content flags.
      */
@@ -394,20 +434,8 @@ class ScrapedVideo extends Model implements Sitemapable
         // 4. Trending Search Keyword Integration Callout
         $seoFooter = "UncensoredHentaiHD is your premier destination to stream free uncensored hentai, full anime episodes, and 3D SFM animations with fast, secure playback.";
 
-        // 5. Scraped Original Description Integration
-        $originalContext = '';
-        if (!empty($this->description) && strlen(trim($this->description)) > 25) {
-            $cleanedOriginal = strip_tags($this->description);
-            $cleanedOriginal = preg_replace('/(https?:\/\/)?(www\.)?[a-zA-Z0-9-]+\.(com|net|org|tv|to|io|me|cc)\b/i', '', $cleanedOriginal);
-            $cleanedOriginal = preg_replace('/\b(hentaicity|watchhentai|spankbang|pornhub|xvideos|xnxx|hanime)\b/i', '', $cleanedOriginal);
-            $cleanedOriginal = trim(preg_replace('/\s+/', ' ', $cleanedOriginal));
-
-            if (strlen($cleanedOriginal) > 30) {
-                $originalContext = $cleanedOriginal . ' ';
-            }
-        }
-
-        return trim("{$originalContext}{$selectedHook} {$selectedCategoryPlot} {$selectedSpec} {$seoFooter}");
+        // Always exclude raw scraped description so every video description is 100% original.
+        return trim("{$selectedHook} {$selectedCategoryPlot} {$selectedSpec} {$seoFooter}");
     }
 
     /**

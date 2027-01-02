@@ -1,11 +1,11 @@
 <!-- Edge-to-Edge Modern Streaming Card -->
 <article class="group cinema-card flex flex-col">
     <!-- Floating Rounded Thumbnail -->
-    <a href="{{ route('videos.watch', $video->slug ?: $video->id) }}" aria-label="{{ $video->title }}" class="cinema-thumb relative aspect-video w-full rounded-2xl overflow-hidden bg-[#0e0f14] border border-white/[0.08] thumb-shimmer block">
+    <a href="{{ route('videos.watch', $video->slug ?: $video->id) }}" aria-label="{{ $video->display_title }}" class="cinema-thumb relative aspect-video w-full rounded-2xl overflow-hidden bg-[#0e0f14] border border-white/[0.08] thumb-shimmer block">
         @if($video->thumbnail_url)
             <img
                 src="{{ $video->thumbnail_url }}"
-                alt="{{ $video->title }}"
+                alt="{{ $video->display_title }}"
                 loading="lazy"
                 decoding="async"
                 referrerpolicy="no-referrer"
@@ -52,7 +52,7 @@
     <div class="pt-3 px-0.5 flex-1 flex flex-col justify-between">
         <h3 class="font-display font-semibold text-zinc-100 text-[14px] leading-snug line-clamp-2 group-hover:text-[#ff3366] transition-colors">
             <a href="{{ route('videos.watch', $video->slug ?: $video->id) }}">
-                {{ $video->title }}
+                {{ $video->display_title }}
             </a>
         </h3>
 
